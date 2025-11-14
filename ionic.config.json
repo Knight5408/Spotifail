@@ -1,0 +1,7 @@
+{
+  "name": "Spotifail",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
