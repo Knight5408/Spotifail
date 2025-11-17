@@ -1,0 +1,23 @@
+<div class="music-card" appHighlight (click)="onCardClick()">
+  <img [src]="music.artworkUrl100" [alt]="music.trackName" class="music-card__image" />
+  
+  <div class="music-card__info">
+    <h3 class="music-card__title">{{ music.trackName }}</h3>
+    <p class="music-card__artist">{{ music.artistName }}</p>
+    <p class="music-card__date">
+      {{ music.releaseDate | date:'dd/MM/yyyy' }}
+    </p>
+  </div>
+
+  <div class="music-card__actions">
+    <span class="music-card__duration">
+      {{ music.trackTimeMillis | formatDuration }}
+    </span>
+    <ion-button fill="clear" (click)="onToggleFavorite($event)">
+      <ion-icon 
+        [name]="isFavorite ? 'heart' : 'heart-outline'" 
+        [color]="isFavorite ? 'success' : 'medium'">
+      </ion-icon>
+    </ion-button>
+  </div>
+</div>

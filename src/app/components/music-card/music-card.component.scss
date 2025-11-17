@@ -1,0 +1,53 @@
+.music-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #181818;
+
+  &__image {
+    width: 60px;
+    height: 60px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__artist {
+    color: #b3b3b3;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  &__date {
+    color: #666;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__duration {
+    color: #b3b3b3;
+    font-size: 14px;
+  }
+}

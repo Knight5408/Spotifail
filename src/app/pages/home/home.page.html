@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <ion-title class="header-title">Spotifail</ion-title>
+  </ion-toolbar>
+  
+  <ion-toolbar class="search-toolbar">
+    <form (submit)="handleSearch($event)" class="search-form">
+      <ion-searchbar
+        [(ngModel)]="searchTerm"
+        name="searchTerm"
+        placeholder="Buscar músicas..."
+        [animated]="true"
+        class="custom-searchbar">
+      </ion-searchbar>
+      <ion-button type="submit" color="success">
+        <ion-icon slot="start" name="search"></ion-icon>
+        Buscar
+      </ion-button>
+    </form>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-wrapper">
+    
+    <!-- Loading -->
+    @if (loading) {
+      <div class="loading-container">
+        <ion-spinner name="crescent" color="success"></ion-spinner>
+        <p>Carregando músicas...</p>
+      </div>
+    }
+
+    <!-- Error -->
+    @if (error && !loading) {
+      <ion-card color="danger">
+        <ion-card-content>
+          {{ error }}
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Lista de músicas -->
+    @if (!loading && !error && musics.length > 0) {
+      <div class="musics-section">
+        <h2 class="section-title">
+          {{ searchTerm ? 'Resultados para "' + searchTerm + '"' : 'Músicas Populares' }}
+        </h2>
+        
+        <div class="musics-list">
+          @for (music of musics; track music.trackId) {
+            <app-music-card
+              [music]="music"
+              [isFavorite]="isFavorite(music.trackId)"
+              (toggleFavorite)="toggleFavorite(music.trackId)"
+              (cardClick)="goToDetails(music.trackId)">
+            </app-music-card>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Sem resultados -->
+    @if (!loading && !error && musics.length === 0) {
+      <div class="empty-container">
+        <ion-icon name="musical-notes-outline" class="empty-icon"></ion-icon>
+        <p>Nenhuma música encontrada. Tente outra busca!</p>
+      </div>
+    }
+    
+  </div>
+</ion-content>
+
+<ion-footer>
+
+</ion-footer>

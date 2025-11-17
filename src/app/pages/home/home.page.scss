@@ -1,0 +1,122 @@
+ion-header {
+  .header-toolbar {
+    --background: linear-gradient(180deg, #1DB954 0%, #121212 100%);
+    --color: white;
+  }
+
+  .header-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+  }
+
+  .search-toolbar {
+    --background: #121212;
+    padding: 10px;
+  }
+
+  .search-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    ion-searchbar {
+      flex: 1;
+      --background: #282828;
+      --color: white;
+      --placeholder-color: #b3b3b3;
+      --icon-color: #b3b3b3;
+      --clear-button-color: #b3b3b3;
+    }
+
+    ion-button {
+      flex-shrink: 0;
+      height: 44px;
+    }
+  }
+}
+
+ion-content {
+  --background: #121212;
+
+  .content-wrapper {
+    padding: 20px;
+    padding-bottom: 80px;
+  }
+
+  .loading-container {
+    text-align: center;
+    padding: 40px;
+    color: #b3b3b3;
+
+    ion-spinner {
+      margin-bottom: 20px;
+      transform: scale(1.5);
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  .musics-section {
+    .section-title {
+      color: white;
+      font-size: 24px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .musics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  .empty-container {
+    text-align: center;
+    padding: 40px;
+    color: #b3b3b3;
+
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+}
+
+ion-footer {
+  .footer-toolbar {
+    --background: #181818;
+    --border-color: #282828;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+
+    ion-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      --color: #b3b3b3;
+      margin: 0;
+
+      &:hover {
+        --color: #1DB954;
+      }
+
+      ion-icon {
+        font-size: 24px;
+      }
+
+      ion-label {
+        font-size: 11px;
+      }
+    }
+  }
+}

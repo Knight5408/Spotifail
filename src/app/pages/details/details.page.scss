@@ -1,0 +1,155 @@
+ion-content {
+  --background: #121212;
+
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #b3b3b3;
+
+    ion-spinner {
+      margin-bottom: 20px;
+    }
+  }
+
+  .error-container {
+    padding: 20px;
+
+    ion-card {
+      margin-top: 20px;
+    }
+  }
+
+  .header-section {
+    background: linear-gradient(180deg, #1DB954 0%, #121212 100%);
+    padding: 20px;
+    min-height: 350px;
+
+    .back-button {
+      margin-bottom: 20px;
+    }
+
+    .music-header {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      text-align: left;
+
+      &__image {
+        width: 200px;
+        height: 200px;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        object-fit: cover; 
+      }
+
+      &__info {
+        flex: 1;
+      }
+
+      &__type {
+        color: #b3b3b3;
+        font-size: 12px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+
+      &__title {
+        color: white;
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 16px;
+        line-height: 1.1;
+      }
+
+      &__artist {
+        color: white;
+        font-size: 16px;
+      }
+    }
+  }
+
+  .controls-section {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    .play-button {
+      --box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+
+      .play-icon {
+        max-width: 28px;     
+        max-height: 28px;     
+        width: auto;         
+        height: auto;        
+        object-fit: contain;   
+        filter: brightness(0) invert(1); 
+      }
+    }
+  }
+
+  .details-section {
+    padding: 0 24px 24px;
+
+    .details-card {
+      background-color: #181818;
+      margin-bottom: 16px;
+
+      ion-card-title {
+        color: white;
+        font-size: 24px;
+      }
+
+      .details-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px 0;
+      }
+    }
+
+    .preview-card {
+      background-color: #181818;
+
+      ion-card-title {
+        color: white;
+        font-size: 18px;
+      }
+
+      .audio-player {
+        width: 100%;
+        margin-top: 8px;
+      }
+    }
+  }
+}
+
+// Responsivo para telas menores
+@media (max-width: 768px) {
+  .header-section .music-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    &__image {
+      width: 150px;
+      height: 150px;
+    }
+
+    &__title {
+      font-size: 32px;
+    }
+  }
+}

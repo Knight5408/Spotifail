@@ -1,0 +1,124 @@
+<ion-content>
+  
+  <!-- Loading -->
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent" color="success"></ion-spinner>
+      <p>Carregando detalhes...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error && !loading) {
+    <div class="error-container">
+      <ion-button (click)="goBack()" fill="clear" color="light">
+        <ion-icon slot="start" name="chevron-back"></ion-icon>
+        Voltar
+      </ion-button>
+      <ion-card color="danger">
+        <ion-card-content>
+          {{ error }}
+        </ion-card-content>
+      </ion-card>
+    </div>
+  }
+
+  <!-- Conteúdo -->
+  @if (music && !loading && !error) {
+    <!-- Header com gradiente -->
+    <div class="header-section">
+      <ion-button (click)="goBack()" fill="solid" color="dark" class="back-button">
+        Voltar
+      </ion-button>
+
+      <div class="music-header">
+        <img 
+          [src]="getHighResImage(music.artworkUrl100)" 
+          [alt]="music.trackName" 
+          class="music-header__image" 
+        />
+        <div class="music-header__info">
+          <p class="music-header__type">MÚSICA</p>
+          <h1 class="music-header__title">{{ music.trackName }}</h1>
+          <p class="music-header__artist">
+            {{ music.artistName }} • {{ music.collectionName }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls-section">
+      <ion-button shape="round" color="success" class="play-button">
+        <img src="assets/icon/play_icon.png" alt="Play" class="play-icon" />
+      </ion-button>
+    </div>
+    
+    <!-- Detalhes da música -->
+    <div class="details-section">
+
+      <!-- Preview do áudio -->
+      @if (music.previewUrl) {
+        <ion-card class="preview-card">
+          <ion-card-header>
+            <ion-card-title>Preview da música</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <audio controls class="audio-player" [src]="music.previewUrl">
+              Seu navegador não suporta o elemento de áudio.
+            </audio>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      <ion-card class="details-card">
+        <ion-card-header>
+          <ion-card-title>Informações da Música</ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="details-content">
+          <app-detail-row 
+            icon="person" 
+            label="Artista" 
+            [value]="music.artistName">
+          </app-detail-row>
+          
+          <app-detail-row 
+            icon="albums" 
+            label="Álbum" 
+            [value]="music.collectionName">
+          </app-detail-row>
+          
+          <app-detail-row 
+            icon="time" 
+            label="Duração" 
+            [value]="(music.trackTimeMillis | formatDuration) || '0:00'">
+          </app-detail-row>
+          
+          <app-detail-row 
+            icon="calendar" 
+            label="Data de Lançamento" 
+            [value]="(music.releaseDate | date:'dd/MM/yyyy') || 'Data não disponível'">
+          </app-detail-row>
+
+          @if (music.primaryGenreName) {
+            <app-detail-row 
+              icon="musical-notes" 
+              label="Gênero" 
+              [value]="music.primaryGenreName">
+            </app-detail-row>
+          }
+
+          @if (music.trackPrice) {
+            <app-detail-row 
+              icon="pricetag" 
+              label="Preço" 
+              [value]="'$' + music.trackPrice.toFixed(2)">
+            </app-detail-row>
+          }
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+  }
+
+</ion-content>
